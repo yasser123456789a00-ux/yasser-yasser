@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a5e3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>المدرسة القرآنية بأهل الونان</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- صفحة تسجيل الدخول -->
+    <div id="page-login" class="page active">
+      <div class="login-container">
+        <h1 class="main-title">المدرسة القرآنية بأهل الونان</h1>
+        <h2 class="sub-title">الصحابي أبي بن كعب رضي الله عنه</h2>
+        <div class="login-form">
+          <div class="form-group">
+            <label for="login-username">إسم المستخدم</label>
+            <input type="text" id="login-username" placeholder="إسم المستخدم" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="login-password">كلمة المرور</label>
+            <input type="password" id="login-password" placeholder="كلمة المرور" autocomplete="current-password">
+          </div>
+          <button class="btn btn-primary btn-block" id="btn-login">تسجيل الدخول</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="page-home" class="page">
+      <div class="top-bar">
+        <button class="btn-icon" id="btn-settings" title="الإعدادات">⚙</button>
+        <div class="flex-grow"></div>
+        <button class="btn-icon" id="btn-theme" title="تغيير المظهر">🌙</button>
+      </div>
+      <h1 class="main-title">المدرسة القرآنية بأهل الونان</h1>
+      <h2 class="sub-title">الصحابي أبي بن كعب رضي الله عنه</h2>
+      <div class="menu-buttons">
+        <button class="btn btn-menu" data-page="add-student">تسجيل طالب جديد</button>
+        <button class="btn btn-menu" data-page="delete-student">حذف طالب قديم</button>
+        <button class="btn btn-menu" data-page="student-list">قائمة الطلاب</button>
+        <button class="btn btn-menu" data-page="finance">المتابعة المالية</button>
+        <button class="btn btn-menu" data-page="performance">تجريب أداء الطالب</button>
+        <button class="btn btn-danger" id="btn-logout">تسجيل الخروج</button>
+      </div>
+    </div>
+
+    <!-- صفحة تسجيل طالب جديد -->
+    <div id="page-add-student" class="page">
+      <h1 class="main-title">تسجيل طالب جديد</h1>
+      <div class="form-container">
+        <div class="photo-upload" id="photo-upload">
+          <img id="student-photo-preview" src="" alt="صورة الطالب">
+          <span id="photo-placeholder">📷 إضافة صورة الطالب</span>
+          <input type="file" id="student-photo" accept="image/*" capture="environment" hidden>
+        </div>
+        <div class="form-group">
+          <label>لقب الطالب</label>
+          <input type="text" id="student-lastname" placeholder="لقب الطالب">
+        </div>
+        <div class="form-group">
+          <label>إسم الطالب</label>
+          <input type="text" id="student-name" placeholder="إسم الطالب">
+        </div>
+        <div class="form-group">
+          <label>تاريخ ميلاد الطالب</label>
+          <input type="date" id="student-dob">
+        </div>
+        <div class="form-group">
+          <label>مكان ميلاد الطالب</label>
+          <input type="text" id="student-birthplace" placeholder="مكان ميلاد الطالب">
+        </div>
+        <div class="form-group">
+          <label>رقم شهادة الميلاد</label>
+          <input type="text" id="student-birth-cert" placeholder="رقم شهادة الميلاد">
+        </div>
+        <div class="form-group">
+          <label>المستوى الدراسي</label>
+          <select id="student-level">
+            <option value="">-- إختر المستوى --</option>
+            <option value="ابتدائي">الإبتدائي</option>
+            <option value="متوسط">المتوسط</option>
+            <option value="ثانوي">الثانوي</option>
+            <option value="جامعي">الجامعي</option>
+            <option value="بدون مستوى">بدون مستوى</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>السنة الدراسية</label>
+          <select id="student-year">
+            <option value="">-- إختر السنة --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>إسم والد الطالب</label>
+          <input type="text" id="student-father" placeholder="إسم والد الطالب">
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="student-phone" placeholder="رقم الهاتف">
+        </div>
+        <div class="form-group">
+          <label>العنوان الكامل</label>
+          <input type="text" id="student-address" placeholder="العنوان الكامل">
+        </div>
+        <div class="form-group">
+          <label>ما يحفظه من القرآن</label>
+          <textarea id="student-quran" placeholder="ما يحفظه من القرآن" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>المعلومات التكميلية</label>
+          <textarea id="student-extra" placeholder="المعلومات التكميلية" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>ملاحظات الشيخ المدرس</label>
+          <textarea id="student-notes" placeholder="ملاحظات الشيخ المدرس" rows="3"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-save-student">حفظ الطالب</button>
+          <button class="btn btn-secondary" data-back="home">الرجوع</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة حذف طالب قديم -->
+    <div id="page-delete-student" class="page">
+      <h1 class="main-title">حذف طالب قديم</h1>
+      <div class="form-container">
+        <div class="form-group">
+          <label>البحث عن الطالب</label>
+          <input type="text" id="search-delete" placeholder="إسم الطالب / لقب الطالب / رقم الهاتف / إسم الوالد / مكان الميلاد">
+        </div>
+        <button class="btn btn-primary" id="btn-search-delete">بحث</button>
+        <div id="delete-results" class="results-list"></div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" data-back="home">الرجوع</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة قائمة الطلاب -->
+    <div id="page-student-list" class="page">
+      <h1 class="main-title">قائمة الطلاب</h1>
+      <div class="table-container">
+        <table id="students-table">
+          <thead>
+            <tr>
+              <th>الإسم و اللقب</th>
+              <th>إسم الوالد</th>
+              <th>رقم الهاتف</th>
+              <th>المستوى الدراسي</th>
+              <th>تاريخ التسجيل</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody"></tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" data-back="home">الرجوع</button>
+      </div>
+    </div>
+
+    <!-- صفحة عرض بطاقة الطالب -->
+    <div id="page-view-student" class="page">
+      <h1 class="main-title">بطاقة معلومات الطالب</h1>
+      <div class="student-card" id="student-card-view"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-print-student">معاينة</button>
+        <button class="btn btn-secondary" data-back="student-list">الرجوع</button>
+      </div>
+    </div>
+
+    <!-- صفحة تعديل الطالب -->
+    <div id="page-edit-student" class="page">
+      <h1 class="main-title">تعديل بيانات الطالب</h1>
+      <div class="form-container" id="edit-student-form"></div>
+    </div>
+
+    <!-- صفحة تسجيلات أداء الطالب -->
+    <div id="page-student-recordings" class="page">
+      <h1 class="main-title">تسجيلات أداء الطالب</h1>
+      <div id="recordings-list" class="results-list"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" data-back="student-list">الرجوع</button>
+      </div>
+    </div>
+
+    <!-- صفحة المتابعة المالية -->
+    <div id="page-finance" class="page">
+      <h1 class="main-title">المتابعة المالية</h1>
+      <div class="form-container">
+        <div class="finance-summary">
+          <div class="finance-box">
+            <label>رسوم التدريس</label>
+            <input type="number" id="tuition-fee" placeholder="المبلغ">
+            <button class="btn btn-small" id="btn-save-fee">حفظ</button>
+          </div>
+          <div class="finance-box">
+            <label>المدفوع</label>
+            <span id="total-paid" class="finance-value">0</span>
+          </div>
+          <div class="finance-box">
+            <label>المتبقي</label>
+            <span id="total-remaining" class="finance-value">0</span>
+          </div>
+        </div>
+        <div class="table-container">
+          <table id="finance-table">
+            <thead>
+              <tr>
+                <th>الإسم و اللقب</th>
+                <th>المدفوعات</th>
+                <th>المتبقي</th>
+                <th>الإجراءات</th>
+                <th>حالة الدفع</th>
+              </tr>
+            </thead>
+            <tbody id="finance-tbody"></tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-archive">الأرشيف</button>
+          <button class="btn btn-secondary" data-back="home">الرجوع</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة الأرشيف المالي -->
+    <div id="page-archive" class="page">
+      <h1 class="main-title">الأرشيف المالي</h1>
+      <div id="archive-list" class="results-list"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" data-back="finance">الرجوع</button>
+      </div>
+    </div>
+
+    <!-- صفحة تجريب أداء الطالب -->
+    <div id="page-performance" class="page">
+      <h1 class="main-title">تجريب أداء الطالب</h1>
+      <div class="form-container">
+        <div class="form-group">
+          <label>إختر الطالب</label>
+          <select id="perf-student-select">
+            <option value="">-- إختر الطالب --</option>
+          </select>
+        </div>
+        <div class="recording-controls">
+          <div class="rec-option">
+            <button class="btn btn-record" id="btn-rec-video">🎥 تسجيل صوت وصورة</button>
+          </div>
+          <div class="rec-option">
+            <button class="btn btn-record" id="btn-rec-audio">🎤 تسجيل صوت فقط</button>
+          </div>
+          <div id="rec-status" class="rec-status" hidden>
+            <div class="rec-indicator">⏺ جاري التسجيل...</div>
+            <div id="rec-timer" class="rec-timer">00:00</div>
+            <button class="btn btn-danger" id="btn-stop-rec">إيقاف التسجيل</button>
+          </div>
+          <div id="rec-preview" hidden>
+            <video id="preview-video" controls></video>
+            <audio id="preview-audio" controls></audio>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btn-save-rec">حفظ التسجيل</button>
+              <button class="btn btn-secondary" id="btn-discard-rec">تجاهل</button>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" data-back="home">الرجوع</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة الإعدادات -->
+    <div id="page-settings" class="page">
+      <h1 class="main-title">الإعدادات</h1>
+      <div class="form-container">
+        <h3>تغيير بيانات الدخول</h3>
+        <div class="form-group">
+          <label>إسم المستخدم الجديد</label>
+          <input type="text" id="new-username" placeholder="إسم المستخدم الجديد">
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور الجديدة</label>
+          <input type="password" id="new-password" placeholder="كلمة المرور الجديدة">
+        </div>
+        <div class="form-group">
+          <label>تأكيد كلمة المرور</label>
+          <input type="password" id="confirm-password" placeholder="تأكيد كلمة المرور">
+        </div>
+        <button class="btn btn-primary" id="btn-save-credentials">حفظ البيانات</button>
+        <hr>
+        <h3>معلومات حول البرنامج</h3>
+        <div class="about-box">
+          <p>تم تطوير هذا البرنامج من قبل السيد //////// لفائدة المدرسة القرآنية بأهل الونان من أجل تسييرها و ضبط أفرادها كما جعلناه صدقة الجارية للولدة رحمة الله عليها</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" data-back="home">الرجوع</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment modal -->
+    <div id="payment-modal" class="modal" hidden>
+      <div class="modal-content">
+        <h3>إضافة دفعة</h3>
+        <p id="payment-student-name"></p>
+        <div class="form-group">
+          <label>المبلغ</label>
+          <input type="number" id="payment-amount" placeholder="المبلغ">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-confirm-payment">تأكيد الدفع</button>
+          <button class="btn btn-secondary" id="btn-cancel-payment">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete confirm modal -->
+    <div id="delete-modal" class="modal" hidden>
+      <div class="modal-content">
+        <h3>تأكيد الحذف</h3>
+        <p>هل أنت متأكد من حذف هذا الطالب؟</p>
+        <p id="delete-student-name" class="bold"></p>
+        <div class="btn-row">
+          <button class="btn btn-danger" id="btn-confirm-delete">حذف</button>
+          <button class="btn btn-secondary" id="btn-cancel-delete">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
